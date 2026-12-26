@@ -1,8 +1,8 @@
 package com.foodtrack.enums;
 
 public enum PublicationStatus {
-    NotSubmitted,
-    Pending,
-    Approved,
-    Rejected
+    NOT_SUBMITTED,
+    PENDING,
+    APPROVED,
+    REJECTED
 }

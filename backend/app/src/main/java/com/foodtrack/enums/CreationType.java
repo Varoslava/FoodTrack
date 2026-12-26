@@ -1,6 +1,6 @@
 package com.foodtrack.enums;
 
 public enum CreationType {
-    Manual,
-    FromIngredients
+    MANUAL,
+    FROM_INGREDIENTS
 }

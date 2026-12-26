@@ -1,13 +1,27 @@
 package com.foodtrack.entity;
 
-import com.foodtrack.enums.*;
-import jakarta.persistence.*;
+import com.foodtrack.common.audit.BaseAuditableEntity;
+import com.foodtrack.enums.CreationType;
+import com.foodtrack.enums.ItemType;
+import com.foodtrack.enums.ItemVisibility;
+import com.foodtrack.enums.PublicationStatus;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
-import com.foodtrack.common.audit.BaseAuditableEntity;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -40,7 +54,7 @@ public class FoodItem extends BaseAuditableEntity {
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     @Column(nullable = false, columnDefinition = "item_visibility")
-    private ItemVisibility visibility = ItemVisibility.Private;
+    private ItemVisibility visibility = ItemVisibility.PRIVATE;
 
     @Column(nullable = false, precision = 8, scale = 2)
     private BigDecimal calories;
@@ -74,7 +88,7 @@ public class FoodItem extends BaseAuditableEntity {
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     @Column(name = "publication_status", nullable = false, columnDefinition = "publication_status")
-    private PublicationStatus publicationStatus = PublicationStatus.NotSubmitted;
+    private PublicationStatus publicationStatus = PublicationStatus.NOT_SUBMITTED;
 
     @Column(name = "is_deleted", nullable = false)
     private boolean isDeleted = false;

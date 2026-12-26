@@ -16,7 +16,9 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @SpringBootTest
 @Transactional
@@ -124,8 +126,8 @@ class DatabaseIntegrationTest {
 
         foodItem.setUser(user);
         foodItem.setName("Apple");
-        foodItem.setItemType(ItemType.Product);
-        foodItem.setVisibility(ItemVisibility.Private);
+        foodItem.setItemType(ItemType.PRODUCT);
+        foodItem.setVisibility(ItemVisibility.PRIVATE);
         foodItem.setCalories(new BigDecimal("52.00"));
         foodItem.setProtein(new BigDecimal("0.30"));
         foodItem.setFat(new BigDecimal("0.20"));
