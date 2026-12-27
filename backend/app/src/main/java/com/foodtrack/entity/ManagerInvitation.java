@@ -15,8 +15,7 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
+import com.foodtrack.common.audit.BaseCreatedEntity;
 
 import java.time.Instant;
 
@@ -25,7 +24,7 @@ import java.time.Instant;
 @Getter
 @Setter
 @NoArgsConstructor
-public class ManagerInvitation {
+public class ManagerInvitation extends BaseCreatedEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -43,8 +42,7 @@ public class ManagerInvitation {
     private User usedBy;
 
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
-    @Column(nullable = false, columnDefinition = "invitation_status")
+    @Column(nullable = false, length = 50)
     private InvitationStatus status = InvitationStatus.ACTIVE;
 
     @Column(name = "expires_at", nullable = false)

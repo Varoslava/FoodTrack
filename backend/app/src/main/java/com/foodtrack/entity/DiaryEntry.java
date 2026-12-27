@@ -16,8 +16,6 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 
@@ -44,13 +42,11 @@ public class DiaryEntry {
     private String foodItemName;
 
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
-    @Column(name = "item_type", nullable = false, columnDefinition = "item_type")
+    @Column(name = "item_type", nullable = false, length = 50)
     private ItemType itemType;
 
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
-    @Column(name = "meal_type", nullable = false, columnDefinition = "meal_type")
+    @Column(name = "meal_type", nullable = false, length = 50)
     private MealType mealType;
 
     @Column(nullable = false, precision = 8, scale = 2)

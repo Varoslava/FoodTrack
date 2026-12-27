@@ -3,8 +3,8 @@ package com.foodtrack.common.audit;
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
-import org.hibernate.annotations.Generated;
-import org.hibernate.generator.EventType;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.SourceType;
 
 import java.time.Instant;
 
@@ -12,12 +12,7 @@ import java.time.Instant;
 @MappedSuperclass
 public abstract class BaseCreatedEntity {
 
-    @Generated(event = EventType.INSERT)
-    @Column(
-            name = "created_at",
-            nullable = false,
-            insertable = false,
-            updatable = false
-    )
+    @CreationTimestamp(source = SourceType.DB)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 }

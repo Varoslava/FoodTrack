@@ -16,8 +16,6 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 import java.time.Instant;
 
@@ -45,8 +43,7 @@ public class PublicationRequest extends BaseCreatedEntity {
     private User moderator;
 
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
-    @Column(nullable = false, columnDefinition = "request_status")
+    @Column(name = "status", nullable = false, length = 50)
     private RequestStatus status = RequestStatus.PENDING;
 
     @Column(columnDefinition = "TEXT")

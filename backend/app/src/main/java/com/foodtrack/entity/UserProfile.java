@@ -15,8 +15,6 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 
@@ -39,8 +37,7 @@ public class UserProfile {
     private Integer age;
 
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
-    @Column(columnDefinition = "sex_type")
+    @Column(name = "sex", length = 50)
     private SexType sex;
 
     @Column(precision = 5, scale = 2)

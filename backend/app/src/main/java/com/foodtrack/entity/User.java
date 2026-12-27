@@ -16,10 +16,8 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.Generated;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.generator.EventType;
-import org.hibernate.type.SqlTypes;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.SourceType;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -46,22 +44,15 @@ public class User {
     private String passwordHash;
 
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
-    @Column(nullable = false, columnDefinition = "user_role")
+    @Column(name = "role", nullable = false, length = 50)
     private UserRole role = UserRole.USER;
 
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
-    @Column(nullable = false, columnDefinition = "account_status")
+    @Column(name = "status", nullable = false, length = 50)
     private AccountStatus status = AccountStatus.ACTIVE;
 
-    @Generated(event = EventType.INSERT)
-    @Column(
-            name = "registration_date",
-            nullable = false,
-            insertable = false,
-            updatable = false
-    )
+    @CreationTimestamp(source = SourceType.DB)
+    @Column(name = "registration_date", nullable = false, updatable = false)
     private Instant registrationDate;
 
     @Column(name = "deleted_at")

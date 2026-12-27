@@ -20,8 +20,6 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -47,13 +45,11 @@ public class FoodItem extends BaseAuditableEntity {
     private String name;
 
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
-    @Column(name = "item_type", nullable = false, columnDefinition = "item_type")
+    @Column(name = "item_type", nullable = false, length = 50)
     private ItemType itemType;
 
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
-    @Column(nullable = false, columnDefinition = "item_visibility")
+    @Column(name = "visibility", nullable = false, length = 50)
     private ItemVisibility visibility = ItemVisibility.PRIVATE;
 
     @Column(nullable = false, precision = 8, scale = 2)
@@ -81,13 +77,11 @@ public class FoodItem extends BaseAuditableEntity {
     private String externalId;
 
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
-    @Column(name = "creation_type", columnDefinition = "creation_type")
+    @Column(name = "creation_type", length = 50)
     private CreationType creationType;
 
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
-    @Column(name = "publication_status", nullable = false, columnDefinition = "publication_status")
+    @Column(name = "publication_status", nullable = false, length = 50)
     private PublicationStatus publicationStatus = PublicationStatus.NOT_SUBMITTED;
 
     @Column(name = "is_deleted", nullable = false)

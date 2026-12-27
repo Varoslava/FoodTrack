@@ -15,8 +15,6 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -49,8 +47,7 @@ public class NutritionGoal {
     private BigDecimal carbsGoal;
 
     @Enumerated(EnumType.STRING)
-    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
-    @Column(name = "calculation_method", nullable = false, columnDefinition = "calculation_method")
+    @Column(name = "calculation_method", nullable = false, length = 50)
     private CalculationMethod calculationMethod;
 
     @Column(name = "start_date", nullable = false)
