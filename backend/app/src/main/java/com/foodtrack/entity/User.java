@@ -17,7 +17,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.SourceType;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -51,7 +50,7 @@ public class User {
     @Column(name = "status", nullable = false, length = 50)
     private AccountStatus status = AccountStatus.ACTIVE;
 
-    @CreationTimestamp(source = SourceType.DB)
+    @CreationTimestamp
     @Column(name = "registration_date", nullable = false, updatable = false)
     private Instant registrationDate;
 

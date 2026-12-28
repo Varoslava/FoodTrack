@@ -3,7 +3,6 @@ package com.foodtrack.common.audit;
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
-import org.hibernate.annotations.SourceType;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
@@ -12,7 +11,7 @@ import java.time.Instant;
 @MappedSuperclass
 public abstract class BaseAuditableEntity extends BaseCreatedEntity {
 
-    @UpdateTimestamp(source = SourceType.DB)
+    @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 }
