@@ -26,7 +26,7 @@ public class JwtConfiguration {
 
     @Bean
     public SecretKey jwtSecretKey(JwtProperties properties) {
-        byte[] key = Base64.getDecoder().decode(properties.secret());
+        byte[] key = Base64.getDecoder().decode(properties.getSecret());
 
         return new SecretKeySpec(key, "HmacSHA256");
     }
@@ -49,11 +49,11 @@ public class JwtConfiguration {
                 .build();
 
         decoder.setJwtValidator(new DelegatingOAuth2TokenValidator<>(
-                JwtValidators.createDefaultWithIssuer(properties.issuer()),
+                JwtValidators.createDefaultWithIssuer(properties.getIssuer()),
                 new JwtClaimValidator<List<String>>(
                         JwtClaimNames.AUD,
                         audience -> audience != null
-                                && audience.contains(properties.audience())
+                                && audience.contains(properties.getAudience())
                 ),
                 new JwtClaimValidator<Instant>(
                         JwtClaimNames.EXP,

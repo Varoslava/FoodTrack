@@ -3,20 +3,31 @@ package com.foodtrack.common.security;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.ToString;
+import lombok.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
 import java.time.Duration;
 import java.util.Base64;
 
+@Value
+@ToString(onlyExplicitlyIncluded = true)
 @Validated
 @ConfigurationProperties(prefix = "foodtrack.jwt")
-public record JwtProperties(
-        @NotBlank String secret,
-        @NotBlank String issuer,
-        @NotBlank String audience,
-        @NotNull Duration accessTokenTtl
-) {
+public class JwtProperties {
+
+    @NotBlank
+    String secret;
+
+    @NotBlank
+    String issuer;
+
+    @NotBlank
+    String audience;
+
+    @NotNull
+    Duration accessTokenTtl;
 
     @AssertTrue(message = "JWT access token TTL must be positive")
     public boolean isAccessTokenTtlValid() {
@@ -36,10 +47,5 @@ public record JwtProperties(
         } catch (IllegalArgumentException exception) {
             return false;
         }
-    }
-
-    @Override
-    public String toString() {
-        return "JwtProperties[secret=REDACTED]";
     }
 }

@@ -24,11 +24,11 @@ public class JwtService {
         Instant now = Instant.now();
 
         JwtClaimsSet claims = JwtClaimsSet.builder()
-                .issuer(properties.issuer())
+                .issuer(properties.getIssuer())
                 .subject(userId.toString())
-                .audience(List.of(properties.audience()))
+                .audience(List.of(properties.getAudience()))
                 .issuedAt(now)
-                .expiresAt(now.plus(properties.accessTokenTtl()))
+                .expiresAt(now.plus(properties.getAccessTokenTtl()))
                 .id(UUID.randomUUID().toString())
                 .claim("role", role)
                 .build();
