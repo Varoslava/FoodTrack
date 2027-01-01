@@ -9,6 +9,7 @@ services:
       DB_URL: ${DB_DOCKER_URL}
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
       JAVA_TOOL_OPTIONS: "-Duser.timezone=UTC"
     depends_on:
       postgres:
