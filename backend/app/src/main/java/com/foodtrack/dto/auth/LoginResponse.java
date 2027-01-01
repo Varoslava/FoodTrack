@@ -1,7 +1,6 @@
 package com.foodtrack.dto.auth;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.foodtrack.enums.UserRole;
 
 public record LoginResponse(
         @JsonProperty("access_token")
@@ -12,14 +11,6 @@ public record LoginResponse(
 
         UserInfo user
 ) {
-    public record UserInfo(
-            Integer id,
-            String name,
-            String email,
-            UserRole role
-    ) {
-    }
-
     @Override
     public String toString() {
         return "LoginResponse[redacted]";

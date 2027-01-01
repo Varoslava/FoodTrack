@@ -28,19 +28,6 @@ public class JwtConfiguration {
     public SecretKey jwtSecretKey(JwtProperties properties) {
         byte[] key = Base64.getDecoder().decode(properties.secret());
 
-        if (key.length < 32) {
-            throw new IllegalStateException(
-                    "JWT secret must contain at least 32 bytes"
-            );
-        }
-
-        if (properties.accessTokenTtl().isZero()
-                || properties.accessTokenTtl().isNegative()) {
-            throw new IllegalStateException(
-                    "JWT access token TTL must be positive"
-            );
-        }
-
         return new SecretKeySpec(key, "HmacSHA256");
     }
 

@@ -21,9 +21,7 @@ public class GlobalExceptionHandler
         extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(ApiException.class)
-    public ResponseEntity<ProblemDetail> handleApiException(
-            ApiException exception
-    ) {
+    public ProblemDetail handleApiException(ApiException exception) {
         log.warn("API error: {}, status: {}",
                 exception.getCode(),
                 exception.getStatus().value());
@@ -35,9 +33,7 @@ public class GlobalExceptionHandler
 
         problem.setProperty("code", exception.getCode());
 
-        return ResponseEntity
-                .status(exception.getStatus())
-                .body(problem);
+        return problem;
     }
 
     @Override
@@ -85,9 +81,7 @@ public class GlobalExceptionHandler
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ProblemDetail> handleUnexpectedException(
-            Exception exception
-    ) {
+    public ProblemDetail handleUnexpectedException(Exception exception) {
         log.error("Unexpected API error", exception);
 
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
@@ -97,8 +91,6 @@ public class GlobalExceptionHandler
 
         problem.setProperty("code", "INTERNAL_ERROR");
 
-        return ResponseEntity
-                .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(problem);
+        return problem;
     }
 }

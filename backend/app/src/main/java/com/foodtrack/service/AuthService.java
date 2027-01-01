@@ -57,7 +57,7 @@ public class AuthService {
 
     @Transactional
     public RegisterResponse register(RegisterRequest request) {
-        String email = normalizeEmail(request.email());
+        String email = normalizeEmail(request.getEmail());
 
         if (email.length() > 255) {
             throw new ApiException(
@@ -71,12 +71,12 @@ public class AuthService {
             throw emailAlreadyExists();
         }
 
-        validatePasswordLength(request.password());
+        validatePasswordLength(request.getPassword());
 
         User user = new User();
-        user.setName(request.name().strip());
+        user.setName(request.getName().strip());
         user.setEmail(email);
-        user.setPasswordHash(passwordEncoder.encode(request.password()));
+        user.setPasswordHash(passwordEncoder.encode(request.getPassword()));
         user.setRole(UserRole.USER);
         user.setStatus(AccountStatus.ACTIVE);
 
@@ -96,9 +96,9 @@ public class AuthService {
 
     @Transactional
     public LoginResponse login(LoginRequest request) {
-        String email = normalizeEmail(request.email());
+        String email = normalizeEmail(request.getEmail());
 
-        validatePasswordLength(request.password());
+        validatePasswordLength(request.getPassword());
 
         User user = userRepository.findByEmail(email).orElse(null);
 
@@ -107,7 +107,7 @@ public class AuthService {
                 : user.getPasswordHash();
 
         boolean passwordMatches =
-                passwordEncoder.matches(request.password(), hash);
+                passwordEncoder.matches(request.getPassword(), hash);
 
         if (user == null
                 || !passwordMatches
