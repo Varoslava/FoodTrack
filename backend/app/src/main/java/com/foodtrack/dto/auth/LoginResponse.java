@@ -5,14 +5,15 @@ import lombok.ToString;
 import lombok.Value;
 
 @Value
-@ToString(onlyExplicitlyIncluded = true)
 public class LoginResponse {
 
     @JsonProperty("access_token")
+    @ToString.Exclude
     String accessToken;
 
     @JsonProperty("token_type")
     String tokenType;
 
+    @ToString.Exclude
     UserInfo user;
 }

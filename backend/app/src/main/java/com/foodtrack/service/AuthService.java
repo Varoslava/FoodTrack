@@ -14,6 +14,8 @@ import com.foodtrack.enums.UserRole;
 import com.foodtrack.mapper.UserMapper;
 import com.foodtrack.repository.UserRepository;
 import com.foodtrack.repository.UserSessionRepository;
+import jakarta.annotation.PostConstruct;
+import lombok.RequiredArgsConstructor;
 import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -26,10 +28,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
-import java.util.Locale;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class AuthService {
 
     private final UserRepository userRepository;
@@ -37,35 +39,18 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final UserMapper userMapper;
-    private final String dummyPasswordHash;
 
-    public AuthService(
-            UserRepository userRepository,
-            UserSessionRepository userSessionRepository,
-            PasswordEncoder passwordEncoder,
-            JwtService jwtService,
-            UserMapper userMapper
-    ) {
-        this.userRepository = userRepository;
-        this.userSessionRepository = userSessionRepository;
-        this.passwordEncoder = passwordEncoder;
-        this.jwtService = jwtService;
-        this.userMapper = userMapper;
-        this.dummyPasswordHash =
+    private String dummyPasswordHash;
+
+    @PostConstruct
+    private void initializeDummyPasswordHash() {
+        dummyPasswordHash =
                 passwordEncoder.encode(UUID.randomUUID().toString());
     }
 
     @Transactional
     public RegisterResponse register(RegisterRequest request) {
-        String email = normalizeEmail(request.getEmail());
-
-        if (email.length() > 255) {
-            throw new ApiException(
-                    HttpStatus.BAD_REQUEST,
-                    "INVALID_EMAIL",
-                    "Invalid email address"
-            );
-        }
+        String email = request.getEmail();
 
         if (userRepository.existsByEmail(email)) {
             throw emailAlreadyExists();
@@ -76,7 +61,9 @@ public class AuthService {
         User user = new User();
         user.setName(request.getName().strip());
         user.setEmail(email);
-        user.setPasswordHash(passwordEncoder.encode(request.getPassword()));
+        user.setPasswordHash(
+                passwordEncoder.encode(request.getPassword())
+        );
         user.setRole(UserRole.USER);
         user.setStatus(AccountStatus.ACTIVE);
 
@@ -96,7 +83,7 @@ public class AuthService {
 
     @Transactional
     public LoginResponse login(LoginRequest request) {
-        String email = normalizeEmail(request.getEmail());
+        String email = request.getEmail();
 
         validatePasswordLength(request.getPassword());
 
@@ -165,10 +152,6 @@ public class AuthService {
         }
 
         return user.getRole();
-    }
-
-    private String normalizeEmail(String email) {
-        return email.strip().toLowerCase(Locale.ROOT);
     }
 
     private void validatePasswordLength(String password) {

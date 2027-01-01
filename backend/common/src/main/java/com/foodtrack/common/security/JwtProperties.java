@@ -12,12 +12,12 @@ import java.time.Duration;
 import java.util.Base64;
 
 @Value
-@ToString(onlyExplicitlyIncluded = true)
 @Validated
 @ConfigurationProperties(prefix = "foodtrack.jwt")
 public class JwtProperties {
 
     @NotBlank
+    @ToString.Exclude
     String secret;
 
     @NotBlank

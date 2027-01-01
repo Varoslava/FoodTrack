@@ -6,16 +6,25 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.ToString;
 
+import java.util.Locale;
+
 @Data
-@ToString(onlyExplicitlyIncluded = true)
 public class LoginRequest {
 
     @NotBlank
     @Email
     @Size(max = 255)
+    @ToString.Exclude
     private String email;
 
     @NotBlank
     @Size(max = 72)
+    @ToString.Exclude
     private String password;
+
+    public void setEmail(String email) {
+        this.email = email == null
+                ? null
+                : email.strip().toLowerCase(Locale.ROOT);
+    }
 }
